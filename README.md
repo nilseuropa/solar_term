@@ -2,12 +2,11 @@
 
 ![SolarTerm IPS and RLCD enclosures](doc/terminals.jpg)
 
-SolarTerm is a family of handheld enclosures for running
-[SolarOS](https://github.com/nilseuropa/solar_os). Each design combines an
-ESP32-S3 display board with a Rii 518BT Mini Bluetooth keyboard, battery power,
-and optional microSD storage.
+SolarTerm is a family of handheld computers for running
+[SolarOS](https://github.com/nilseuropa/solar_os). The builds use ESP32-S3
+hardware, a physical keyboard, battery power, and optional microSD storage.
 
-Three board families are supported:
+## Variants
 
 - **SolarTerm RLCD** uses the reflective
   [Waveshare ESP32-S3-RLCD-4.2](https://docs.waveshare.com/ESP32-S3-RLCD-4.2).
@@ -15,20 +14,24 @@ Three board families are supported:
   4.0-inch (FNK0104S).
 - **StickyTerm** uses the Seeed Studio reTerminal Sticky e-paper touchscreen
   in a folding enclosure with a swivel display mount.
+- **SolarTerm LTE** uses the Waveshare ESP32-S3-SIM7670G-4G V2.0, a 4.2-inch
+  monochrome e-paper display, a wired M5Stack Tab5 keyboard, and a side jog
+  dial. It supports LTE data and GNSS through the onboard modem.
 
-> [!IMPORTANT]
-> The RLCD, IPS, and StickyTerm enclosures are board-specific. Their printed
-> parts, battery arrangements, connectors, and pin assignments are not
-> interchangeable.
+Each variant has its own printed parts, battery arrangement, and wiring. The
+RLCD, IPS, and StickyTerm builds use the Rii 518BT Mini Bluetooth keyboard.
 
-SolarOS names the Waveshare configuration `solar_term` and the Freenove
-configuration `freenove_esp32_s3_display_4_0`. StickyTerm uses
-`seeed_reterminal_sticky`.
+| Variant | SolarOS board ID |
+| --- | --- |
+| SolarTerm RLCD | `solar_term` |
+| SolarTerm IPS | `freenove_esp32_s3_display_4_0` |
+| StickyTerm | `seeed_reterminal_sticky` |
+| SolarTerm LTE | `waveshare_esp32_s3_sim7670g_4g_epaper` |
 
 ## Build the enclosure
 
-Four enclosure designs are included:
-
+- [SolarTerm LTE enclosure](doc/build_lte.md) — the e-paper and cellular build
+  with a detachable Tab5 keyboard, wiring, print files, and assembly photos.
 - [StickyTerm enclosure](doc/build_sticky.md) — the folding reTerminal Sticky
   design, with a swivel display mount and illustrated assembly instructions.
 - [IPS enclosure](doc/build_ips.md) — the enclosure for the Freenove 4.0-inch
@@ -44,7 +47,10 @@ enclosure part.
 
 ## Install SolarOS
 
-For a first installation or recovery, use the
+For SolarTerm LTE, follow the
+[source build instructions](doc/build_lte.md#install-solaros).
+
+For a first installation or recovery on RLCD, IPS, or StickyTerm, use the
 [SolarOS Web Flasher](https://solar-os.eu/flasher.html) in Chrome or Edge on a
 desktop computer. Connect the board with a data-capable USB cable and select
 the entry that matches the enclosure:
@@ -65,6 +71,9 @@ It lists the required tools, PlatformIO environments, upload commands, and
 troubleshooting steps for supported boards.
 
 ## First boot
+
+SolarTerm LTE detects the wired Tab5 keyboard at boot. For the Bluetooth
+keyboard on the other builds, follow these steps.
 
 1. Power the board and wait for the SolarOS shell.
 2. Turn on the Rii keyboard with its side switch.
@@ -109,8 +118,7 @@ reboots into it. Keep the device powered until the upgrade finishes.
 ## Expansion cards
 
 The Waveshare RLCD board has a 2 × 8 expansion header with 2.54 mm pitch.
-SolarTerm cards use 3.3 V logic and follow the SolarOS pin assignments. They do
-not fit the Freenove IPS board or reTerminal Sticky. See the
+SolarTerm cards use 3.3 V logic and follow that header's pinout. See the
 [SolarTerm expansion-card guide](expansions/README.md) before designing or
 connecting a card.
 
